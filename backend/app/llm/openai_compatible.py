@@ -144,7 +144,12 @@ class OpenAICompatibleLLM(LLMClient):
         if response.status_code == 429:
             raise LLMError("The LLM endpoint's rate limit was still exceeded after several retries.")
         if response.status_code >= 400:
-            raise LLMError(f"The LLM endpoint returned an error ({response.status_code}).")
+            # the endpoint's own explanation (no secrets: it never echoes the key), so failures can be diagnosed
+            detail = re.sub(r"\s+", " ", response.text)[:300]
+            logger.warning("llm endpoint returned %s: %s", response.status_code, detail)
+            reason = re.search(r'"message":\s*"([^"]{1,200})', response.text)
+            raise LLMError(f"The LLM endpoint returned an error ({response.status_code})"
+                           + (f": {reason.group(1)}" if reason else "."))
         try:
             payload = response.json()
             choice = payload["choices"][0]
