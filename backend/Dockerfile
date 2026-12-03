@@ -31,4 +31,4 @@ RUN python -c "import tree_sitter_language_pack as t; t.download(['python','java
 
 EXPOSE 8000
 # Hosts such as Railway assign the port through $PORT; 8000 otherwise.
-CMD ["sh", "-c", "if [ -f seed/aftercode.db ] && [ ! -f \"${DATA_DIR:-/data}/aftercode.db\" ]; then cp seed/aftercode.db \"${DATA_DIR:-/data}/aftercode.db\"; fi; uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "DB=\"${DATA_DIR:-/data}/aftercode.db\"; if [ ! -f \"$DB\" ]; then if [ -f seed/aftercode.db.gz ]; then gzip -dc seed/aftercode.db.gz > \"$DB\"; elif [ -f seed/aftercode.db ]; then cp seed/aftercode.db \"$DB\"; fi; fi; uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
