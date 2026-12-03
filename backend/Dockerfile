@@ -18,6 +18,8 @@ RUN pip install .
 COPY alembic.ini ./
 COPY alembic ./alembic
 COPY scripts ./scripts
+# optional first-boot seed (see seed/README.md)
+COPY seed ./seed
 
 # Run as an unprivileged user; /data holds temporary clones and caches.
 RUN useradd --create-home --uid 10001 aftercode && mkdir -p /data && chown -R aftercode /data /app
@@ -28,4 +30,5 @@ USER aftercode
 RUN python -c "import tree_sitter_language_pack as t; t.download(['python','javascript','typescript','tsx','go','rust','java','ruby','c','cpp','csharp','php','kotlin'])" || true
 
 EXPOSE 8000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Hosts such as Railway assign the port through $PORT; 8000 otherwise.
+CMD ["sh", "-c", "if [ -f seed/aftercode.db ] && [ ! -f \"${DATA_DIR:-/data}/aftercode.db\" ]; then cp seed/aftercode.db \"${DATA_DIR:-/data}/aftercode.db\"; fi; uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -35,3 +35,6 @@ Thumbs.db
 
 # demo-video workspace (not part of the app)
 brag-output/
+
+# first-boot seed database (deploy-time only)
+backend/seed/*.db

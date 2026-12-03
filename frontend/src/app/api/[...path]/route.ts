@@ -7,6 +7,8 @@
  */
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? "http://localhost:8000").replace(/\/$/, "");
+// Séance answers and simulations wait on a language model; allow the platform maximum on serverless hosts.
+export const maxDuration = 300;
 const FORWARDED_RESPONSE_HEADERS = ["content-type", "content-disposition"];
 
 async function forward(request: Request): Promise<Response> {
