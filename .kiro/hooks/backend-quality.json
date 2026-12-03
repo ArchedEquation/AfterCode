@@ -1,0 +1,49 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Backend tests on save",
+      "description": "Runs the backend test suite when the agent saves a Python file under backend/app or backend/tests. Requires the backend virtualenv to be active (or adjust `python` to backend/.venv).",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/](app|tests)[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m pytest -q -x"
+      },
+      "timeout": 300
+    },
+    {
+      "name": "Backend lint on save",
+      "description": "Ruff over the backend whenever a Python file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/].*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m ruff check ."
+      },
+      "timeout": 60
+    },
+    {
+      "name": "Schema validation",
+      "description": "When models or migrations change, checks that the Alembic migrations still produce exactly the schema the models declare.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/](app[\\\\/]models\\.py|alembic[\\\\/]versions[\\\\/].*\\.py)$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m pytest -q tests/test_api.py -k migrations"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "API contract check",
+      "description": "When the API schemas change, re-runs the API integration tests and reminds the agent to mirror the change in the frontend types.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/]app[\\\\/](schemas\\.py|api[\\\\/].*\\.py)$",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m pytest -q tests/test_api.py && echo \"If a response shape changed, update frontend/src/lib/types.ts to match backend/app/schemas.py.\""
+      },
+      "timeout": 300
+    }
+  ]
+}

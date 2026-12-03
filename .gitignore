@@ -1,0 +1,37 @@
+# secrets and local config
+.env
+.env.local
+backend/.env
+frontend/.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# runtime data: SQLite database, temporary clones, API cache
+.data/
+backend/.data/
+
+# node
+node_modules/
+.next/
+.next-*/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# local installers
+*.vsix
+
+# demo-video workspace (not part of the app)
+brag-output/

@@ -1,0 +1,90 @@
+# Aftercode - full stack: PostgreSQL + pgvector, Redis, API, Celery worker, web UI.
+#
+#   cp .env.example .env      # then add your keys
+#   docker compose up --build
+#   open http://localhost:3000
+
+x-backend-env: &backend-env
+  ENVIRONMENT: production
+  DATABASE_URL: postgresql+psycopg://aftercode:${POSTGRES_PASSWORD:-aftercode}@postgres:5432/aftercode
+  REDIS_URL: redis://redis:6379/0
+  TASK_BACKEND: celery
+  DATA_DIR: /data
+  CORS_ORIGINS: '["http://localhost:3000"]'
+  GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-opus-5-5}
+  LLM_EFFORT: ${LLM_EFFORT:-medium}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+  OPENAI_MODEL: ${OPENAI_MODEL:-}
+  OPENAI_REASONING_EFFORT: ${OPENAI_REASONING_EFFORT:-}
+  EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-hashing}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+  MAX_REPO_SIZE_MB: ${MAX_REPO_SIZE_MB:-500}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: aftercode
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aftercode}
+      POSTGRES_DB: aftercode
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aftercode -d aftercode"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment: *backend-env
+    # Migrations run before the API starts; they are idempotent.
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    build: ./backend
+    environment: *backend-env
+    command: celery -A app.worker worker --loglevel=info --concurrency=2
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - workdata:/data
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  workdata:

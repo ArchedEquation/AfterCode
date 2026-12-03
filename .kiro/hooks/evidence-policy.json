@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Evidence policy review",
+      "description": "After an agent, validator, retrieval or chat file changes, asks the agent to review the change against the evidence-grounding policy.",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/]app[\\\\/](agents[\\\\/].*|evidence[\\\\/].*|chat)\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in Aftercode's evidence path was just changed. Review the change against .kiro/steering/evidence-policy.md and .kiro/steering/security.md. Check specifically: (1) every finding the code can emit still carries citation keys and passes through EvidenceValidator before it is persisted; (2) nothing can create a claim, relationship, URL or citation that is not derived from stored evidence; (3) repository text reaches a model only through wrap_evidence / PromptBuilder; (4) no wording attributes motives or feelings to contributors or asserts an unrecorded outcome; (5) the deterministic path still returns the same contract as the LLM path. Report concrete violations with file and line, or state that none were found. Do not rewrite code unless a violation is found."
+      }
+    },
+    {
+      "name": "Spec task verification",
+      "description": "After a spec task finishes, runs both quality gates so a task is only marked done when the suite is green.",
+      "trigger": "PostTaskExecution",
+      "action": {
+        "type": "command",
+        "command": "cd backend && python -m pytest -q && python -m ruff check . && cd ../frontend && npx tsc --noEmit && npx eslint"
+      },
+      "timeout": 600
+    }
+  ]
+}

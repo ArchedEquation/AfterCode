@@ -1,0 +1,41 @@
+# Implementation plan: Repository ingestion (the Summoning Chamber)
+
+All tasks below are implemented. Backend tasks are covered by the automated test suite; UI tasks were verified in a browser against real repositories.
+
+- [x] 1. Validate repository references
+  - Strict parser for URL, shorthand and SSH forms
+  - Reject foreign hosts, credentials, ports, control characters
+  - _Requirements: 1.1, 1.2_
+- [x] 2. GitHub REST client
+  - Auth header from `GITHUB_TOKEN`, pagination with page caps
+  - Retry 5xx, wait or fail on rate limits, degrade optional endpoints
+  - Optional on-disk response cache
+  - _Requirements: 1.3, 2.1, 2.4, 2.5_
+- [x] 3. Read git history safely
+  - Bare clone with hardened git configuration
+  - Parse `git log --numstat --summary -M` including rename notation
+  - Tags, tree listing and a batch blob reader
+  - _Requirements: 2.1, 2.3_
+- [x] 4. Inspect code
+  - Language and directory statistics
+  - Tree-sitter import and symbol extraction with regex fallback
+  - Manifest parsers and TODO/stub marker scan
+  - _Requirements: 2.2_
+- [x] 5. Pipeline and progress
+  - Six real stages written in short transactions
+  - Warnings for capped or skipped collections
+  - Failure recording and clone cleanup
+  - _Requirements: 3.1, 3.2, 3.3, 4.2_
+- [x] 6. Duplicate and concurrency control
+  - Idempotent registration by GitHub id
+  - Compare-and-set start, 409 on active runs, cached result when ready
+  - Startup recovery of interrupted runs
+  - _Requirements: 1.4, 4.3, 4.4, 4.5_
+- [x] 7. Resource limits
+  - Repository size, commit, file and byte caps
+  - _Requirements: 4.1, 4.2_
+- [x] 8. Summoning Chamber UI
+  - URL form with validation errors
+  - Live stage list, investigator statuses, warnings
+  - The Crypt: previously summoned repositories
+  - _Requirements: 1.1, 3.1_

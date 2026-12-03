@@ -1,0 +1,27 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Frontend lint on save",
+      "description": "ESLint over the frontend whenever a TypeScript file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[\\\\/]src[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd frontend && npx eslint"
+      },
+      "timeout": 120
+    },
+    {
+      "name": "Frontend type check on save",
+      "description": "Strict TypeScript check whenever a TypeScript file is saved.",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[\\\\/]src[\\\\/].*\\.(ts|tsx)$",
+      "action": {
+        "type": "command",
+        "command": "cd frontend && npx tsc --noEmit"
+      },
+      "timeout": 120
+    }
+  ]
+}

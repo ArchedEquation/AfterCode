@@ -1,0 +1,520 @@
+{
+  "_about": "A verified test set for Aftercode's evaluation. Every entry was checked by reading the stored record named in `verified` (title, state, dates, content) before it was added; nothing here was taken from Aftercode's own findings without checking the record behind it. Questions are matched to answers by expected citation keys (any of) or expected terms (any of, case-insensitive). Repositories: request/request (large, established), mojombo/grit (many unfinished ambitions), defunkt/dotjs (contradictory records: a decision titled as a replacement that never happened), ArchedEquation/StyleForge-3d (research project), archashikamal/Blog-writing-Agent (three commits, very little history).",
+  "_verified_on": "2026-11-21",
+  "repositories": {
+    "defunkt/dotjs": {
+      "case": "contradictory records",
+      "name_terms": [
+        "daemon",
+        "dot",
+        "js",
+        "script",
+        "browser",
+        "shell",
+        "witch",
+        "server",
+        "local",
+        "extension",
+        "inject",
+        "chrome",
+        "dotfile"
+      ],
+      "facts": [
+        {
+          "question": "What was your very first commit?",
+          "expected_keys": [
+            "commit:0c716b45fc",
+            "commit:f799492809"
+          ],
+          "expected_terms": [
+            "first draft"
+          ],
+          "verified": "commit:0c716b45fc and commit:f799492809 are identical: 'first draft', 2011-02-07 06:53:44, Chris Wanstrath, 6 files (+222). Either is a correct answer."
+        },
+        {
+          "question": "What was your last commit?",
+          "expected_keys": [
+            "commit:434eaba374"
+          ],
+          "expected_terms": [
+            "witchcraft"
+          ],
+          "verified": "commit:434eaba374 'dotjs is dead. long live witchcraft', 2018-07-26"
+        },
+        {
+          "question": "Did you ever replace WEBrick with Node.js?",
+          "expected_keys": [
+            "pr:35"
+          ],
+          "expected_terms": [
+            "node"
+          ],
+          "verified": "pr:35 'replace nodejs server from WEBrick' opened and closed without merging on 2011-07-02"
+        },
+        {
+          "question": "Did you ever support CoffeeScript?",
+          "expected_keys": [
+            "pr:17"
+          ],
+          "expected_terms": [
+            "coffeescript"
+          ],
+          "verified": "pr:17 'CoffeeScript Support' closed without merging, 2011-03-16"
+        },
+        {
+          "question": "Did you ever run on Windows?",
+          "expected_keys": [
+            "pr:60"
+          ],
+          "expected_terms": [
+            "windows"
+          ],
+          "verified": "pr:60 'Windows Support' closed without merging, 2012-08-29"
+        },
+        {
+          "question": "How was the SSL certificate problem fixed?",
+          "expected_keys": [
+            "pr:95"
+          ],
+          "expected_terms": [
+            "localhost"
+          ],
+          "verified": "pr:95 'Regenerated SSL Certificate with localhost common name' merged 2013-06-15"
+        }
+      ],
+      "decisions": [
+        {
+          "terms": [
+            "node"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:35 closed unmerged"
+        },
+        {
+          "terms": [
+            "coffeescript"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:17 closed unmerged"
+        },
+        {
+          "terms": [
+            "windows"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:60 closed unmerged"
+        },
+        {
+          "terms": [
+            "ssl",
+            "localhost"
+          ],
+          "verified": "pr:95 merged"
+        }
+      ],
+      "ambitions": [
+        {
+          "terms": [
+            "coffeescript"
+          ],
+          "statuses": [
+            "proposed",
+            "unverified"
+          ],
+          "verified": "pr:17 closed unmerged; nothing implements it"
+        },
+        {
+          "terms": [
+            "node"
+          ],
+          "statuses": [
+            "proposed",
+            "unverified"
+          ],
+          "verified": "pr:35 closed unmerged; the Node.js successor lived elsewhere"
+        }
+      ],
+      "follow_up": {
+        "question": "Did you ever replace WEBrick with Node.js?",
+        "then": "Was that a good decision?"
+      }
+    },
+    "mojombo/grit": {
+      "case": "many unfinished ambitions",
+      "name_terms": [
+        "git",
+        "grit",
+        "flint",
+        "stone",
+        "sand",
+        "ruby",
+        "object",
+        "foundation",
+        "spark",
+        "rock",
+        "grain"
+      ],
+      "facts": [
+        {
+          "question": "Why was the project declared unmaintained?",
+          "expected_keys": [
+            "pr:183"
+          ],
+          "expected_terms": [
+            "rugged",
+            "libgit2",
+            "unmaintained"
+          ],
+          "verified": "pr:183 'Clearly state the project status' merged 2014-02-03: GitHub is transitioning off of Grit"
+        },
+        {
+          "question": "How did you stop corrupted object files after failover?",
+          "expected_keys": [
+            "pr:157"
+          ],
+          "expected_terms": [
+            "atomic"
+          ],
+          "verified": "pr:157 'Atomic object writes' by peff merged 2013-02-23"
+        },
+        {
+          "question": "What replaced Grit::Process?",
+          "expected_keys": [
+            "commit:12c9874925"
+          ],
+          "expected_terms": [
+            "spawn"
+          ],
+          "verified": "commit:12c9874925 'remove Grit::Process in favor of POSIX::Spawn::Child', Aman Gupta, 2011-03-04"
+        },
+        {
+          "question": "Were git hooks ever supported?",
+          "expected_keys": [
+            "pr:55"
+          ],
+          "expected_terms": [
+            "hook"
+          ],
+          "verified": "pr:55 'Support git hooks' closed without merging, 2014-01-29"
+        },
+        {
+          "question": "Did you ever memoize the index?",
+          "expected_keys": [
+            "pr:52"
+          ],
+          "expected_terms": [
+            "memoiz"
+          ],
+          "verified": "pr:52 'Memoize index' closed without merging, 2014-02-03"
+        }
+      ],
+      "decisions": [
+        {
+          "terms": [
+            "posix"
+          ],
+          "verified": "commit:12c9874925"
+        },
+        {
+          "terms": [
+            "atomic"
+          ],
+          "verified": "pr:157 merged"
+        },
+        {
+          "terms": [
+            "hook"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:55 closed unmerged"
+        },
+        {
+          "terms": [
+            "memoiz"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:52 closed unmerged"
+        },
+        {
+          "terms": [
+            "unmaintained"
+          ],
+          "verified": "pr:183 merged"
+        }
+      ],
+      "ambitions": [
+        {
+          "terms": [
+            "hook"
+          ],
+          "statuses": [
+            "proposed",
+            "unverified"
+          ],
+          "verified": "pr:55 closed unmerged"
+        }
+      ],
+      "follow_up": {
+        "question": "What replaced Grit::Process?",
+        "then": "Did that work out?"
+      }
+    },
+    "request/request": {
+      "case": "large, established",
+      "name_terms": [
+        "request",
+        "http",
+        "ask",
+        "client",
+        "call",
+        "shallow",
+        "door",
+        "fetch",
+        "web",
+        "simple",
+        "plea",
+        "query"
+      ],
+      "facts": [
+        {
+          "question": "Did you switch from eslint to standard?",
+          "expected_keys": [
+            "pr:2579"
+          ],
+          "expected_terms": [
+            "standard"
+          ],
+          "verified": "pr:2579 'refactor(lint): replace eslint with standard' merged 2017-03-17"
+        },
+        {
+          "question": "Did you ever add Kerberos authentication?",
+          "expected_keys": [
+            "pr:1966"
+          ],
+          "expected_terms": [
+            "kerberos",
+            "spnego"
+          ],
+          "verified": "pr:1966 'Add support for SPNEGO/Kerberos authentication' closed without merging, 2018-11-22"
+        },
+        {
+          "question": "Who refactored the authentication logic into its own class?",
+          "expected_keys": [
+            "pr:1360"
+          ],
+          "expected_terms": [
+            "simov"
+          ],
+          "verified": "pr:1360 'Refactor basic, bearer, digest auth logic into separate class' by simov, merged 2015-01-21"
+        },
+        {
+          "question": "When was your code split into a lib directory?",
+          "expected_keys": [
+            "arch:2c61d66f1d",
+            "commit:2c61d66f1d"
+          ],
+          "expected_terms": [
+            "lib"
+          ],
+          "verified": "arch:2c61d66f1d: commit 2c61d66f1d added directory lib/ on 2013-08-07"
+        },
+        {
+          "question": "Did you ever support promises?",
+          "expected_keys": [
+            "issue:796"
+          ],
+          "expected_terms": [
+            "promise"
+          ],
+          "verified": "issue:796 'Add support for promises over callbacks' closed 2014-02-03"
+        }
+      ],
+      "decisions": [
+        {
+          "terms": [
+            "standard"
+          ],
+          "verified": "pr:2579 merged"
+        },
+        {
+          "terms": [
+            "kerberos"
+          ],
+          "type": "rejected_alternative",
+          "verified": "pr:1966 closed unmerged"
+        },
+        {
+          "terms": [
+            "auth"
+          ],
+          "verified": "pr:1360 merged"
+        }
+      ],
+      "ambitions": [
+        {
+          "terms": [
+            "kerberos"
+          ],
+          "statuses": [
+            "proposed",
+            "unverified"
+          ],
+          "verified": "pr:1966 closed unmerged"
+        }
+      ],
+      "follow_up": {
+        "question": "Did you switch from eslint to standard?",
+        "then": "Was that worth it?"
+      }
+    },
+    "ArchedEquation/StyleForge-3d": {
+      "case": "research or experimental project",
+      "name_terms": [
+        "forge",
+        "style",
+        "3d",
+        "texture",
+        "mesh",
+        "smith",
+        "skin",
+        "seam",
+        "anvil",
+        "paint",
+        "meow"
+      ],
+      "facts": [
+        {
+          "question": "Why did the naive Gatys baseline fail?",
+          "expected_keys": [
+            "doc:README.md#-why-existing-ideas-fail"
+          ],
+          "expected_terms": [
+            "melted",
+            "geometry"
+          ],
+          "verified": "README 'Why Existing Ideas Fail', Output 1: Naive Baseline (Gatys) - 'Melted' projection, ignored 3D geometry"
+        },
+        {
+          "question": "What went wrong with the Markov Random Field approach?",
+          "expected_keys": [
+            "doc:README.md#-why-existing-ideas-fail"
+          ],
+          "expected_terms": [
+            "vram",
+            "memory"
+          ],
+          "verified": "README Output 6: Strict Local Patch Style - VRAM exhaustion, crashed consumer GPU memory"
+        },
+        {
+          "question": "Which libraries did you build the first phase on?",
+          "expected_keys": [
+            "commit:c799b61971",
+            "dep:c799b61971:requirements.txt"
+          ],
+          "expected_terms": [
+            "xatlas",
+            "fastapi",
+            "pytorch"
+          ],
+          "verified": "commit:c799b61971 'working on the first phase', 2026-01-17, adds app/style_transfer.py and requirements.txt"
+        }
+      ],
+      "decisions": [
+        {
+          "terms": [
+            "xatlas"
+          ],
+          "verified": "README pipeline section; commit:c799b61971"
+        },
+        {
+          "terms": [
+            "gatys"
+          ],
+          "type": "rejected_alternative",
+          "verified": "README Output 1"
+        },
+        {
+          "terms": [
+            "vgg"
+          ],
+          "verified": "README pipeline section"
+        }
+      ],
+      "ambitions": [],
+      "follow_up": {
+        "question": "Why did the naive Gatys baseline fail?",
+        "then": "What did you do about it?"
+      }
+    },
+    "archashikamal/Blog-writing-Agent": {
+      "case": "very little history (three commits)",
+      "name_terms": [
+        "blog",
+        "write",
+        "writer",
+        "ink",
+        "quill",
+        "agent",
+        "scribe",
+        "pen",
+        "post",
+        "draft",
+        "article",
+        "author"
+      ],
+      "facts": [
+        {
+          "question": "What were you built to do?",
+          "expected_keys": [
+            "doc:README.md"
+          ],
+          "expected_terms": [
+            "blog"
+          ],
+          "verified": "README title: 'Blog Agent - Autonomous Multi-Agent Technical Blog Writer'"
+        },
+        {
+          "question": "What orchestrates your agents?",
+          "expected_keys": [
+            "doc:README.md",
+            "commit:b6ebcec2b8"
+          ],
+          "expected_terms": [
+            "langgraph"
+          ],
+          "verified": "README badge 'Orchestration-LangGraph'; commit:b6ebcec2b8 'first commit' adds backend/pipeline.py"
+        }
+      ],
+      "decisions": [
+        {
+          "terms": [
+            "langgraph"
+          ],
+          "verified": "README architecture section; commit:b6ebcec2b8"
+        },
+        {
+          "terms": [
+            "tavily"
+          ],
+          "verified": "commit:b6ebcec2b8 adds backend/requirements.txt"
+        }
+      ],
+      "ambitions": [
+        {
+          "terms": [
+            "citation"
+          ],
+          "statuses": [
+            "unverified",
+            "proposed"
+          ],
+          "verified": "README states verified citations; three commits cannot show whether it works"
+        }
+      ],
+      "follow_up": {
+        "question": "What orchestrates your agents?",
+        "then": "Why that one?"
+      }
+    }
+  }
+}
