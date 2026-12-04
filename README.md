@@ -167,6 +167,10 @@ The project was developed spec-first with [Kiro](https://kiro.dev); everything i
 
 Ghost-to-ghost debates · spoken séances · multi-repository archaeology · Aftercode for *living* projects, so new contributors can ask why the code is the way it is · a public graveyard of summoned ghosts.
 
+## License
+
+[MIT](LICENSE). Use it, fork it, summon your own ghosts.
+
 ---
 
 <div align="center">
